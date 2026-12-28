@@ -20,7 +20,7 @@ const STEPS = [
     add: [['reach_left.hand.pin_1 reach_left.hand.pin_2 reach_left.hand.pin_3 reach_left.hand.pin_4 reach_left.hand.pin_5 reach_left.hand.pin_6 reach_left.hand.pin_7 reach_left.hand.pin_8 reach_left.leg_pin reach_left.arm_pin', [0, 0, 0]]], cam: [25, 30],
     warn: 'Wear eye protection. Cut rod ends are sharp and can fly.',
     tasks: ['Cut 16 pins to 34 mm for the hands, 8 for each.', 'Cut 2 pins to 50 mm and 2 to 36 mm for the arm hinges.',
-      'File every end round so it doesn’t scrape its hole.', 'Try a pin in each printed hole. It should turn in the cranks and links, and push snugly into the jaws and forearms. Clear tight holes with a 2 mm bit turned by hand.'],
+      'File every end round so it doesn’t scrape its hole.', 'Try a pin in each printed hole. It should turn freely in the cranks and level links, which have 2.5 mm holes. Prints made before 28 December 2026 have 2.2 mm holes there, so clear those with a 2.1 mm bit turned by hand.', 'The jaws and forearms should grip the pin. If it won’t push in, clear the hole with a 2 mm bit turned by hand.'],
     note: 'Shown: one arm’s set. 1.75 mm filament is too loose for these joints.' },
 
   // ---------- power

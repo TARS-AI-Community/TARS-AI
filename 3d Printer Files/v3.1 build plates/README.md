@@ -39,6 +39,12 @@ A strengthening rib was blocking half of the wire slot at the top of both main a
 
 The main arm cases and shoulder cranks no longer use heat-set inserts. Each now has a six-sided pocket on the back for a standard M3 nut, and the screw cuts its own thread in the plastic before it reaches the nut. The screw at the main arm is now M3 x 16 mm. If you saved a plate with a main arm case or a shoulder crank on it before this date, download it again.
 
+## Wider pin holes in the hand cranks and level links, 28 December 2026
+
+The first prints of these parts came out too tight for a 2 mm rod, so their pin holes are now 2.5 mm across in place of 2.2 mm. This covers both cranks and the two level links in each hand. The jaws, forearms and arm hinges keep their closer holes, so clear them with a 2 mm bit turned by hand if a pin won't go in.
+
+Already printed the hands? "Replacement parts" has a small plate for a 256 mm bed with just the new cranks and links, plus a gauge with holes from 2.1 to 2.6 mm to check your printer against your rod. Or clear the old holes with a 2.1 mm bit turned by hand. The wider holes haven't been test printed yet.
+
 ## What has been tested
 
 Every plate passes the no-print area and spacing rules in the published ElegooSlicer 1.5.3 source, run as a separate check. Every main plate was also sliced in PrusaSlicer 2.7.2 with no failures and nothing off the bed. The "Other screens" plates share those layouts and were only put through the rules check. The revised plates have not been opened in ElegooSlicer, OrcaSlicer or Bambu Studio yet, and nobody has done a full build with the new parts. Dry fit each part, and have someone qualified check the build before you rely on it.
