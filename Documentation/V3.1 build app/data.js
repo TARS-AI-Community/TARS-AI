@@ -78,7 +78,7 @@ const STEPS = [
     code: [['config.txt', 'dtoverlay=vc4-kms-v3d\ndtoverlay=vc4-kms-dsi-waveshare-panel,7_0_inchC,dsi0'], ['Terminal', 'sudo apt update && sudo apt full-upgrade -y\nsudo reboot'], ['Terminal', 'sudo raspi-config']],
     note: 'The second screen line is the V3 guide’s. If your screen stays dark, check the maker’s own line for it.' },
   { id: 'tars-code', stage: 'soft', bench: 'power', title: 'Install the TARS software', focus: 'inside.pi_board inside.pi_cooler', cam: [-20, 25],
-    tasks: ['Clone the V3 branch and run the installer.', 'Add your API keys to the .env file. OpenAI is required. ElevenLabs and Picovoice are recommended.', 'Set your options in src/config.ini.', ['Turn on battery monitoring in src/config.ini. It is off until you do.', sensor, 'ina-cfg'], ['With the battery connected, run the sensor test. It should print readings and no address error. Press Ctrl+C to stop.', sensor, 'ina-test']],
+    tasks: ['Clone the V3 branch and run the installer.', 'Add your API keys to the .env file. OpenAI is required. ElevenLabs and Picovoice are recommended.', 'Set your options in src/config.ini.', ['Turn on battery monitoring in src/config.ini. It is off until you do.', sensor, 'ina-cfg'], ['With the battery connected, run the sensor test. It should print readings and no address error. Press Ctrl+C to stop.', sensor, 'ina-test'], ['In the [CONTROLS] section of src/config.ini, set voicemovement and enabled to False for now. If either is True, TARS moves its legs as soon as it starts. You turn movement on in the last step.', 0, 'move-off']],
     code: [['Terminal', 'sudo apt install python3-venv -y\ngit clone -b V3 https://github.com/TARS-AI-Community/TARS-AI\ncd TARS-AI\nchmod a+x Install.sh\n./Install.sh'], ['config.ini, [BATTERY] section', '[BATTERY]\nbattery_enabled = True\nbattery_capacity_mAh = 3000', sensor], ['Terminal, sensor test', 'cd ~/TARS-AI/src\nsource .venv/bin/activate\npython ina260_Battery_Sensor_Test.py', sensor]], link: ['servos', 'Make the servo settings'] },
 
   // ---------- torso
@@ -257,8 +257,15 @@ const STEPS = [
   { id: 'power-test', stage: 'finish', bench: 'robot', title: 'Test under power', fit: 'all', cam: [25, 12], link: ['servos', 'Adjust the offsets'],
     warn: 'Keep hands clear and be ready to switch off. Move one servo at a time.',
     tasks: ['Run command 1, the preset, and check that nothing buzzes. A buzzing servo is pushing against something.', 'Move each leg up, down, forward and back in small steps.',
-      ['Lift each shoulder a few degrees at a time, elbow folded and hand shut, up to about 170°.', arms], ['Open the elbow at least 25° before you open a hand fully. Folded, the jaw hits the arm.', arms], 'Correct small errors with offsets in config.ini, not by bending parts.', 'Start TARS and say hello.'],
-    code: [['Terminal', 'cd TARS-AI\n./tars-launcher.sh']] },
+      ['Lift each shoulder a few degrees at a time, elbow folded and hand shut, up to about 170°.', arms], ['Open the elbow at least 25° before you open a hand fully. Folded, the jaw hits the arm.', arms], 'Correct small errors with offsets in config.ini, not by bending parts.'],
+    code: [['Terminal', 'cd ~/TARS-AI/src\nsource .venv/bin/activate\npython app-servotester.py']] },
+  { id: 'move-on', stage: 'finish', bench: 'robot', title: 'Turn on movement', fit: 'all', cam: [-25, 12],
+    warn: 'TARS moves its legs as soon as it starts after this step. Finish the power test first, stand the robot’s body on a box so its feet hang clear, and be ready to switch off.',
+    tasks: ['Open src/config.ini and find the [CONTROLS] section. TARS can only move when voicemovement or enabled is True.', 'For voice commands, set voicemovement to True.', ['Set arms_present to True, now that the arms are fitted.', arms],
+      'For a Bluetooth controller, pair it with the Pi first. Then set enabled to True and controller_name to part of the name the Pi shows for it. Skip this if you have no controller.', 'Save the file and start TARS. If it was already running, restart it, because it reads these settings when it starts.', 'Say hello, then ask for one small move, such as a step forward.'],
+    code: [['config.ini, [CONTROLS] section, voice', 'voicemovement = True'], ['config.ini, [CONTROLS] section, controller', 'enabled = True\ncontroller_name = 8BitDo'], ['config.ini, [SERVO] section', 'arms_present = True', arms],
+      ['Terminal, pair a controller', 'bluetoothctl\nscan on\npair XX:XX:XX:XX:XX:XX\ntrust XX:XX:XX:XX:XX:XX\nconnect XX:XX:XX:XX:XX:XX\nexit'], ['Terminal, start TARS', 'cd ~/TARS-AI\n./tars-launcher.sh']],
+    note: 'Change these lines where they already are in the file. Don’t add second copies. Use your controller’s own address in place of the XX pairs.' },
 ];
 
 // ---------- names shown on the model: part, name, detail
@@ -406,6 +413,9 @@ const FIXES = [
   ['Power', 'TARS says the INA260 isn’t detected', 'A1 is bridged instead of A0, so the address is 0x44, or both are, which makes it 0x45. TARS only looks at 0x41', 'Bridge A0 only and clear the solder off A1. Check with i2cdetect -y 1', 'power-tray', sensor],
   ['Power', 'The battery current always reads 0', 'Solder is joining Vin+ and Vin−, so the current skips the sensor', 'Unplug the battery, then clear the solder between the two joints', 'power-wires', sensor],
   ['Power', 'Pi or servos restart when several servos move', 'The servo converter can supply about 5 A, and several MG996Rs moving together can ask for more', 'Move fewer at once, and check the converter still reads 6.2 V', 'power-wires'],
+  ['Power', 'TARS talks but won’t move', 'Movement is switched off in config.ini', 'Set voicemovement or enabled to True in the [CONTROLS] section, then restart TARS', 'move-on'],
+  ['Power', 'The controller does nothing', 'It isn’t connected, or controller_name doesn’t match its name', 'Check it is paired and connected, then set controller_name to part of the name the Pi shows', 'move-on'],
+  ['Power', 'Controller directions are reversed', 'Your controller or servos count the other way', 'Set swap_turn_directions to True for left and right, or invert_y to True for forward and back', 'move-on'],
   ['Power', 'Servo board isn’t found', 'I2C is off, or SDA and SCL are swapped', 'Turn I2C on in raspi-config. Check pin 3 to SDA and pin 5 to SCL', 'loom'],
   ['Power', 'Screen stays dark', 'Ribbon in the wrong socket, or the wrong config.txt line', 'Screen goes to CAM/DSI 0. Check the maker’s own line for your screen', 'os'],
   ['Power', 'A servo buzzes at rest', 'It is pushing against something', 'Switch off, find what it touches, then correct its offset', 'power-test'],
