@@ -31,6 +31,10 @@ The first set gave errors and warnings in ElegooSlicer, so every plate has been 
 - **Spacing.** Slicers based on OrcaSlicer draw a tight outline round each part and warn if two outlines overlap. Small parts no longer sit inside the frames or curves of bigger ones, and outlines are at least 4 mm apart.
 - **Purge line.** On the 256 mm plates, everything stays 5 mm from the front and left edges, clear of the line the Centauri Carbon draws before printing.
 
+## Main arm cases changed on 28 December 2026
+
+A strengthening rib was blocking half of the wire slot at the top of both main arm cases, so servo plugs could not pass. The slot is back to V3's full 12 x 5 mm. The new shape needs **5 walls and 40% infill** for its strength. The files set this for you, but check it in your slicer. If you saved a plate with a main arm case on it before this date, download it again.
+
 ## What has been tested
 
 Every plate passes the no-print area and spacing rules in the published ElegooSlicer 1.5.3 source, run as a separate check. Every main plate was also sliced in PrusaSlicer 2.7.2 with no failures and nothing off the bed. The "Other screens" plates share those layouts and were only put through the rules check. The revised plates have not been opened in ElegooSlicer, OrcaSlicer or Bambu Studio yet, and nobody has done a full build with the new parts. Dry fit each part, and have someone qualified check the build before you rely on it.
@@ -44,11 +48,11 @@ Weights are estimates and include supports.
 | Plate | Material | About | Parts |
 |---|---|---|---|
 | 1, print first | PETG | 24 g | Leg spacer tool; Fit gauge; Calibration tool |
-| 2 | PETG | 266 g | Right hull; Lower chassis base; Left leg lid; Right leg lid; Left main arm case; Left hull lid; Right main arm lid; Fan cover; Right servo clip; Right leg shaft, straight screws; Right shoulder crank; Left servo arm; Right chassis connector |
+| 2 | PETG | 270 g | Right hull; Lower chassis base; Left leg lid; Right leg lid; Left main arm case; Left hull lid; Right main arm lid; Fan cover; Right servo clip; Right leg shaft, straight screws; Right shoulder crank; Left servo arm; Right chassis connector |
 | 3 | PETG | 238 g | Upper chassis; Screen support; Lower lid, vented; Buck converter support; Left hull servo clip; Right pusher; Right shoulder rod; Left shoulder crank; Middle chassis connector; Right forearm pusher; Right hinge link, outer **(screen plate)** |
 | 4 | PETG | 183 g | Raspberrypi support (pi4-5); PCA9685 support; Right leg upper lid, pin stop; Left leg channel; Left forearm; Right forearm; Left leg hub; Right leg hub; Right plain jaw; Left magnet jaw; Left plain jaw; Left forearm lid; Right leg connector, twist lock; Left leg connector, twist lock; Left leg shaft, straight screws; Right pusher guide; Left pusher guide; Left driven crank; Buck converter bracket; Left following crank; Left forearm pusher |
 | 5 | PETG | 274 g | Upper lid 5inch; Lower chassis, fan cooled; Left hull; Left main arm lid; Right leg channel; Right magnet jaw; Right hull servo clip; Raspberrypi bracket; Left chassis connector; Right following crank; Right level link; Left hinge gear, keyed; Right hinge gear, keyed; Left hinge link, outer; Left hinge link, inner |
-| 6 | PETG | 330 g | Right leg case, keyed; Left leg case, keyed; Right main arm case; Right hull lid; Left leg upper lid, pin stop; Power door; Right forearm lid; Left pusher; Left servo clip; Left shoulder rod; Right servo arm; Soundcard brace; Right driven crank; Left hand rod; Right hand rod; Left level link x2; Right level link; Right hinge link, inner |
+| 6 | PETG | 333 g | Right leg case, keyed; Left leg case, keyed; Right main arm case; Right hull lid; Left leg upper lid, pin stop; Power door; Right forearm lid; Left pusher; Left servo clip; Left shoulder rod; Right servo arm; Soundcard brace; Right driven crank; Left hand rod; Right hand rod; Left level link x2; Right level link; Right hinge link, inner |
 | 7 | TPU | 46 g | Chassis foot pad; Left leg foot pad; Right leg foot pad; Right grip pad x2; Left grip pad x2 |
 
 ### 256 x 256 mm, no arms
@@ -71,7 +75,7 @@ Weights are estimates and include supports.
 | 3 | PETG | 229 g | Lower chassis, fan cooled; Right hull; Lower chassis base; Raspberrypi support (pi4-5); Right pusher; Left driven crank; Right driven crank; Middle chassis connector; Right following crank |
 | 4 | PETG | 187 g | Right leg case, keyed; Screen support; Left hull lid; Left main arm lid; Left leg channel; Left leg hub; Right hull servo clip; Right shoulder rod; Buck converter bracket **(screen plate)** |
 | 5 | PETG | 147 g | Lower lid, vented; Buck converter support; Left leg lid; Right leg lid; Right leg channel; Right leg hub; Right plain jaw; Left plain jaw |
-| 6 | PETG | 178 g | Right main arm case; Left main arm case; Right hull lid; PCA9685 support; Left leg upper lid, pin stop; Right forearm; Right magnet jaw; Left forearm lid; Right forearm lid; Left hull servo clip; Left servo clip; Right servo clip; Left following crank; Left forearm pusher |
+| 6 | PETG | 184 g | Right main arm case; Left main arm case; Right hull lid; PCA9685 support; Left leg upper lid, pin stop; Right forearm; Right magnet jaw; Left forearm lid; Right forearm lid; Left hull servo clip; Left servo clip; Right servo clip; Left following crank; Left forearm pusher |
 | 7 | PETG | 170 g | Upper lid 5inch; Left leg case, keyed; Right main arm lid; Power door; Left shoulder rod; Raspberrypi bracket; Soundcard brace; Right hand rod; Left hand rod; Left level link; Right hinge gear, keyed; Left hinge link, outer; Left hinge link, inner |
 | 8 | PETG | 307 g | Upper chassis; Left hull; Right leg upper lid, pin stop; Fan cover; Left forearm; Left magnet jaw; Right chassis connector; Right forearm pusher; Left level link; Right level link x2; Left hinge gear, keyed; Right hinge link, outer; Right hinge link, inner |
 | 9 | TPU | 46 g | Chassis foot pad; Left leg foot pad; Right leg foot pad; Right grip pad x2; Left grip pad x2 |
@@ -97,7 +101,7 @@ Weights are estimates and include supports.
 | 2 | PETG | 320 g | Upper chassis; Upper lid 5inch; Lower chassis, fan cooled; Screen support; Left main arm lid; Right main arm lid; Power door; Left hull servo clip; Left servo clip; Right servo clip; Right chassis connector; Left chassis connector; Middle chassis connector; Left hand rod; Right hand rod; Left hinge link, outer **(screen plate)** |
 | 3 | PETG | 162 g | Left leg channel; Right forearm; Left forearm; Right leg hub; Right magnet jaw; Left plain jaw; Left leg connector, twist lock; Right leg connector, twist lock; Left leg shaft, straight screws; Right leg shaft, straight screws; Right shoulder rod; Left shoulder rod; Left shoulder crank; Right shoulder crank; Left pusher guide; Right pusher guide; Right driven crank; Left driven crank; Buck converter bracket; Right following crank |
 | 4 | PETG | 525 g | Left leg case, keyed; Right leg case, keyed; Lower lid, vented; Right hull; Left hull; Lower chassis base; Right leg upper lid, pin stop; Right leg channel; Right plain jaw; Left forearm lid; Right hull servo clip; Raspberrypi bracket; Right servo arm; Soundcard brace; Left level link x2; Right level link; Left hinge gear, keyed |
-| 5 | PETG | 280 g | Buck converter support; Left leg lid; Right leg lid; Raspberrypi support (pi4-5); Left main arm case; Right main arm case; Left hull lid; Right hull lid; PCA9685 support; Left leg upper lid, pin stop; Fan cover; Left leg hub; Left magnet jaw; Right forearm lid; Left pusher; Right pusher; Left servo arm; Left following crank; Right forearm pusher; Left forearm pusher; Right level link; Right hinge gear, keyed; Right hinge link, outer; Left hinge link, inner; Right hinge link, inner |
+| 5 | PETG | 286 g | Buck converter support; Left leg lid; Right leg lid; Raspberrypi support (pi4-5); Left main arm case; Right main arm case; Left hull lid; Right hull lid; PCA9685 support; Left leg upper lid, pin stop; Fan cover; Left leg hub; Left magnet jaw; Right forearm lid; Left pusher; Right pusher; Left servo arm; Left following crank; Right forearm pusher; Left forearm pusher; Right level link; Right hinge gear, keyed; Right hinge link, outer; Left hinge link, inner; Right hinge link, inner |
 | 6 | TPU | 46 g | Chassis foot pad; Left leg foot pad; Right leg foot pad; Right grip pad x2; Left grip pad x2 |
 
 ### 300 x 300 mm, no arms
@@ -123,7 +127,7 @@ Weights are estimates and include supports.
 | 7 | PETG | 69 g | Upper lid 5inch; Left leg upper lid, pin stop; Right leg upper lid, pin stop; Fan cover; Right hinge link, inner |
 | 8 | PETG | 144 g | Lower chassis, fan cooled; Right main arm lid; Right leg channel; Left forearm; Right shoulder rod; Raspberrypi bracket; Buck converter bracket; Right level link; Right hinge gear, keyed; Right hinge link, outer |
 | 9 | PETG | 157 g | Right leg case, keyed; Right leg lid; Left hull lid; Power door; Left hinge gear, keyed; Left hinge link, inner |
-| 10 | PETG | 133 g | Lower chassis base; Right main arm case; Left main arm case; Right magnet jaw; Left forearm lid; Left shoulder crank; Soundcard brace; Right chassis connector; Left driven crank; Right hand rod; Left level link x2 |
+| 10 | PETG | 138 g | Lower chassis base; Right main arm case; Left main arm case; Right magnet jaw; Left forearm lid; Left shoulder crank; Soundcard brace; Right chassis connector; Left driven crank; Right hand rod; Left level link x2 |
 | 11 | PETG | 148 g | Screen support; Left hull; Right forearm; Right plain jaw; Left chassis connector; Right following crank; Left following crank; Left hand rod; Right level link **(screen plate)** |
 | 12 | TPU | 45 g | Chassis foot pad; Left leg foot pad; Right leg foot pad; Right grip pad x2; Left grip pad x2 |
 
