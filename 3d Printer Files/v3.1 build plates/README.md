@@ -23,9 +23,9 @@ If your bed isn't listed, use the largest size that fits inside it.
 - **On a 180 mm bed**, the leg cases come within 1 mm of the edge. Check that plate in your slicer first.
 - If small links and gears come loose, add a 1.5 mm brim.
 
-## Revision 2, 27 December 2026
+## Rearranged on 27 December 2026
 
-The first set gave errors and warnings in ElegooSlicer, so every plate has been rearranged. The new files have "r2" in their names. Don't mix them with older ones, because parts have moved between plates.
+The first set gave errors and warnings in ElegooSlicer, so every plate has been rearranged. The file names are the same as before, so replace any copies you downloaded earlier. Don't mix old and new plates, because parts have moved between them.
 
 - **No-print corners.** On the 256 mm plates, nothing sits in the front right 10 x 20 mm (Elegoo Centauri Carbon) or the front left 18 x 28 mm (Bambu Lab P1S and X1 Carbon).
 - **Spacing.** Slicers based on OrcaSlicer draw a tight outline round each part and warn if two outlines overlap. Small parts no longer sit inside the frames or curves of bigger ones, and outlines are at least 4 mm apart.
