@@ -254,11 +254,15 @@ const STEPS = [
   { id: 'join-legs', quiet: 1, stage: 'finish', bench: 'robot', join: ['leg'], both: 1, when: arms, title: 'Bolt the legs to the hulls',
     add: [['*leg', [[-3, -110, 0], [-3, -25, 0], [0, -25, 0]]], ['thigh_@.screw_out_1 thigh_@.screw_out_2', [-38, 0, 0], 0, 0, { view: [-55, 8, 62] }], ['thigh_@.screw_in_front', [34, 0, 0], 0, 0, { view: [38, 8, 62], hold: { deg: -24, at: [199.4, -62.34] } }], ['thigh_@.screw_in_back', [34, 0, 0], 0, 0, { view: [142, 8, 62], hold: { deg: 24, at: [199.4, -62.34] } }]], swing: [{ who: 'v3%.hull v3%.hull_clip v3%.hull_lid leg_@.hub leg_@.servo hull_@.screw_hub_1 hull_@.screw_hub_2 hull_@.screw_clip_1 hull_@.screw_clip_2 hull_@.screw_clip_3 hull_@.screw_lid_1 hull_@.screw_lid_2 hull_@.screw_lid_3 hull_@.screw_lid_4 thigh_@.screw_out_1 thigh_@.screw_out_2 *leg', at: [199.4, -62.34], from: 0, to: -24, pos: 2 }, { who: 'v3%.hull v3%.hull_clip v3%.hull_lid leg_@.hub leg_@.servo hull_@.screw_hub_1 hull_@.screw_hub_2 hull_@.screw_clip_1 hull_@.screw_clip_2 hull_@.screw_clip_3 hull_@.screw_lid_1 hull_@.screw_lid_2 hull_@.screw_lid_3 hull_@.screw_lid_4 thigh_@.screw_out_1 thigh_@.screw_out_2 *leg thigh_@.screw_in_front', at: [199.4, -62.34], from: -24, to: 24, pos: 4 }, { who: 'v3%.hull v3%.hull_clip v3%.hull_lid leg_@.hub leg_@.servo hull_@.screw_hub_1 hull_@.screw_hub_2 hull_@.screw_clip_1 hull_@.screw_clip_2 hull_@.screw_clip_3 hull_@.screw_lid_1 hull_@.screw_lid_2 hull_@.screw_lid_3 hull_@.screw_lid_4 thigh_@.screw_out_1 thigh_@.screw_out_2 *leg thigh_@.screw_in_front thigh_@.screw_in_back', at: [199.4, -62.34], from: 24, to: 0, pos: 6 }], turn: 'thigh_@.screw_out_1 thigh_@.screw_out_2 thigh_@.screw_in_front thigh_@.screw_in_back', cam: [30, 10], fit: 'all', hw: [['M3 x 16 mm', 4]],
     tasks: ['Connect the servo leads to their labelled extensions, and the speaker.', 'Join the leg to its hull with four M3 x 16 mm screws, two on the outside first. Trap no wires.', ['Switch the power off and ease the leg about 24° forward by hand to reach the front inner screw, then 24° back for the rear one.', 0, 'inner']] },
-  { id: 'power-test', stage: 'finish', bench: 'robot', title: 'Test under power', fit: 'all', cam: [25, 12], link: ['servos', 'Adjust the offsets'],
-    warn: 'Keep hands clear and be ready to switch off. Move one servo at a time.',
-    tasks: ['Run command 1, the preset, and check that nothing buzzes. A buzzing servo is pushing against something.', 'Move each leg up, down, forward and back in small steps.',
-      ['Lift each shoulder a few degrees at a time, elbow folded and hand shut, up to about 170°.', arms], ['Open the elbow at least 25° before you open a hand fully. Folded, the jaw hits the arm.', arms], 'Correct small errors with offsets in config.ini, not by bending parts.'],
-    code: [['Terminal', 'cd ~/TARS-AI/src\nsource .venv/bin/activate\npython app-servotester.py']] },
+  { id: 'power-test', stage: 'finish', bench: 'robot', title: 'Calibrate and test under power', fit: 'all', cam: [25, 12], link: ['servos', 'Servo presets and hand limits'], links: [['https://www.youtube.com/watch?v=We_4mcOO7hI', 'Watch atomikspace calibrate a V3']],
+    warn: 'Keep hands clear and be ready to switch off. The tester can move servos as soon as you change a value. Don’t force a powered servo by hand.',
+    tasks: [['Stand the robot’s body on a box so both legs hang free.', 0, 'box'], ['Set the hand opening to First test on the Servos page, and put those lines in config.ini before you start the tester.', arms, 'limit'],
+      ['Start the tester. Choose 1 for the screen version, or 2 for text. Run the preset and check that nothing buzzes. A buzzing servo is pushing against something.', 0, 0],
+      ['Set the two leg height offsets first, until both feet are level with the bottom of the middle section. If one is higher, TARS won’t walk straight.', 0, 'height'], ['Then set the two leg swing offsets, so both legs hang as straight as possible. A little play is normal.', 0, 'swing'],
+      ['Set the shoulder, elbow and hand offsets the same way.', arms, 'arm-off'], ['Move each leg up, down, forward and back in small steps.', 0, 1], ['Lift each shoulder a few degrees at a time, elbow folded and hand shut, up to about 170°.', arms, 2], ['Open the elbow at least 25° before you open a hand fully. Folded, the jaw hits the arm.', arms, 3],
+      ['Try the leg movements, slow before fast.', 0, 'legs-go'], ['Try the arm movements last. Switch off at once if an arm jams, because the shoulder crank could break.', arms, 'arms-go']],
+    code: [['Terminal', 'cd ~/TARS-AI/src\nsource .venv/bin/activate\npython app-servotester.py']],
+    note: 'The tester saves offsets into config.ini for you. A change of 1 or 2 may not move the servo. If so, set a bigger offset, test it, then go back to the one you want.' },
   { id: 'move-on', stage: 'finish', bench: 'robot', title: 'Turn on movement', fit: 'all', cam: [-25, 12],
     warn: 'TARS moves its legs as soon as it starts after this step. Finish the power test first, stand the robot’s body on a box so its feet hang clear, and be ready to switch off.',
     tasks: ['Open src/config.ini and find the [CONTROLS] section. TARS can only move when voicemovement or enabled is True.', 'For voice commands, set voicemovement to True.', ['Set arms_present to True, now that the arms are fitted.', arms],
@@ -369,6 +373,7 @@ const WIRES = [
 ];
 
 // ---------- servos: channel, name, type, preset, offset key, parts, condition
+const CALIB = 'https://www.youtube.com/watch?v=We_4mcOO7hI';
 const SERVOS = [
   [0, 'Left leg height', 'MG996R', 350, 'perfectLeftHeightOffset'], [1, 'Right leg height', 'MG996R', 350, 'perfectRightHeightOffset'],
   [2, 'Left leg swing', 'MG996R', 300, 'perfectLeftLegOffset'], [3, 'Right leg swing', 'MG996R', 300, 'perfectRightLegOffset'],
@@ -406,6 +411,7 @@ const FIXES = [
   ['Arms', 'Shoulder servo buzzes when folded', 'The crank is one position out', 'Refit it at the preset, then adjust the offset', 'arm-crank', arms],
   ['Legs', 'Leg slide is tight', 'Tape too thick, or support left in the slot', 'Clean the slot first. If it still binds, use thinner tape', 'leg-slide'],
   ['Legs', 'Leg wobbles at the foot', 'No tape on the stem, or an old V3 channel or shaft', 'Use the new channel and shaft together, with tape on both sides', 'leg-slide'],
+  ['Legs', 'TARS doesn’t walk straight', 'One leg sits higher than the other', 'Set the leg height offsets in the servo tester until both feet are level with the bottom of the middle section', 'power-test'],
   ['Legs', 'Leg servo rattles on its shaft', 'The hook screws stand out too far', 'Take out the lock screws, turn the connector back, and screw both hook screws in slightly', 'hooks'],
   ['Legs', 'Twist-lock connector won’t turn', 'The hook screws are in too far, or there is stringing in the slots', 'Clean the slots, then back both hook screws out by about a quarter turn', 'hooks'],
   ['Legs', 'Lock screw won’t go in', 'The connector isn’t turned all the way', 'Turn the servo upright until it stops, then try again', 'swing-in'],

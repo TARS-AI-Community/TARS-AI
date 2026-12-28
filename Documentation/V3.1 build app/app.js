@@ -72,7 +72,7 @@ const PAGES = {
       <div>${T.map(([i, t]) => tick(tk(s, i, sd), esc(t))).join('')}</div>
       ${(s.code || []).filter(c => ok(c[2])).map(c => `<div class="code"><div>${c[0]}<button data-act="copy">Copy</button></div><pre>${esc(c[1])}</pre></div>`).join('')}
       ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
-      ${[...(s.link ? [s.link] : []), ...(s.links || [])].filter(l => ok(l[2])).map(l => `<p><a href="#${l[0]}">${esc(l[1])}</a></p>`).join('')}
+      ${[...(s.link ? [s.link] : []), ...(s.links || [])].filter(l => ok(l[2])).map(l => `<p><a href="${/^https/.test(l[0]) ? l[0] + '" target="_blank" rel="noopener' : '#' + l[0]}">${esc(l[1])}</a></p>`).join('')}
       <div class="foot"><button class="alt" data-act="prev" ${n || (s.both && side == 'right') ? '' : 'disabled'}>Back</button>
       <button class="go" data-act="next">${T.every(([i]) => get(tk(s, i, sd))) ? '' : 'Mark done, '}${s.both && side == 'left' ? 'then the right side' : n < L.length - 1 ? 'next step' : 'finish'}</button></div>`.replace(/>next step</, '>Next step<').replace(/>then the/, '>Now the').replace(/>finish</, '>Finish<');
   },
@@ -108,11 +108,12 @@ const PAGES = {
   },
   servos() {
     const L = SERVOS.filter(s => ok(s[5]));
-    return `<h2>Set up the servos</h2><p class="lead">Plug each servo into the port with its number (the V3 guide calls it a channel). <a href="#wiring-servos">See the ports in 3D</a>. Presets are what command 1 in the servo tester sends. If a joint sits slightly off at its preset, enter an offset and copy the settings into <b>src/config.ini</b>.</p>
-      <div class="rows">${L.map(s => `<div class="sv"><b>${s[0]}</b><span>${s[1]}<small>${s[2]}</small></span><span>${s[3]}<small>preset</small></span><label><input type="number" id="off${s[0]}" data-off="${s[4]}" min="-100" max="100" step="1" value="${get('off.' + s[4], 0)}" aria-label="${s[1]} offset"></label></div>`).join('')}</div>
+    return `<h2>Set up the servos</h2><p class="lead">Plug each servo into the port with its number (the V3 guide calls it a channel). <a href="#wiring-servos">See the ports in 3D</a>. Presets are what command 1 in the servo tester sends.</p><p class="lead">If a joint sits slightly off at its preset, correct it in the servo tester with an offset. The tester saves each offset into <b>src/config.ini</b> for you, so there is nothing to copy. <a href="#power-test">See the calibration step</a>, or <a href="${CALIB}" target="_blank" rel="noopener">watch atomikspace calibrate one</a>.</p>
+      <div class="rows">${L.map(s => `<div class="sv"><b>${s[0]}</b><span>${s[1]}<small>${s[2]}</small></span><span>${s[3]}<small>preset</small></span></div>`).join('')}</div>
       ${opts().arms ? `<h3>Hand opening</h3><p class="lead">Start limited to half open. Switch to full once the hands run freely.</p><div class="seg" role="group"><button data-hand="0" aria-pressed="${!get('hand', false)}">First test</button><button data-hand="1" aria-pressed="${get('hand', false)}">Full opening</button></div>` : ''}
+      <h3>Settings to change</h3><p class="lead">Find ${opts().arms ? 'these lines' : 'this line'} in the [SERVO] section of src/config.ini and change ${opts().arms ? 'them' : 'it'} there. Don’t add second copies. Leave the offset lines alone. Close the servo tester first, because it only reads these when it starts.</p>
       <div class="code"><div>config.ini, [SERVO] section<button data-act="copy">Copy</button></div><pre id="ini">${esc(ini())}</pre></div>
-      <p class="note">Move one step at a time after a change. If a servo buzzes at rest, back its offset off a little.</p>`;
+      <p class="note">Move one step at a time after a change. If a servo buzzes at rest, back its offset off a little in the tester.</p>`;
   },
   fix() {
     const w = query.toLowerCase().split(/\s+/).filter(Boolean), L = FIXES.filter(f => ok(f[5]) && w.every(x => f.slice(0, 4).join(' ').toLowerCase().includes(x)));
@@ -124,16 +125,15 @@ const PAGES = {
       <label>Arms<select id="o-arms">${[[true, 'With arms and gripping hands'], [false, 'Legs only']].map(a => c('', o.arms, a)).join('')}</select></label>
       <label>Battery sensor<select id="o-sensor">${[[true, 'INA260 fitted'], [false, 'No sensor']].map(a => c('', o.sensor, a)).join('')}</select></label>
       <label>Screen<select id="o-screen">${[['w', 'Waveshare, 800 x 480'], ['h', 'Hosyond, 800 x 480'], ['u', 'UeeKKoo, 1024 x 600']].map(a => c('', o.screen, a)).join('')}</select></label></div>
-      <h3>Start again</h3><p class="lead">Clears every tick, offset and option on this build.</p><button class="alt" data-act="reset">Clear my progress</button>
+      <h3>Start again</h3><p class="lead">Clears every tick and option on this build.</p><button class="alt" data-act="reset">Clear my progress</button>
       <h3>About this build</h3><p class="lead">This is TARS V3.1, a fork of TARS-AI V3 with redesigned hands, arms, shoulders and leg mounts. It isn’t part of the official project yet. None of the new parts has been through a full build yet, so dry fit each one, and have someone who knows electronics check your wiring before first power. The shoulder crank is meant to be stronger than V3’s but could still break if the arm is held shut while its servo pushes.</p>
       <p class="lead">Based on TARS-AI V3 by AtomikSpace, licensed CC BY-NC 4.0. Credit the original, and don’t use it commercially. <a href="https://github.com/TARS-AI-Community/TARS-AI/wiki/V3" target="_blank" rel="noopener">Original V3 guide</a></p><p class="lead"><a href="https://github.com/DaftNinja" target="_blank" rel="noopener">V3.1 by Daft Ninja</a></p>`;
   },
 };
 const fixRows = L => L.length ? L.map(f => `<div class="fix"><b>${esc(f[1])}</b><p>${esc(f[2])}.</p><p>${esc(f[3])}.</p><button class="alt" data-go="${f[4]}">See the step</button></div>`).join('') : '<p class="note">No match. Try one word, such as buzz or stiff.</p>';
 function ini() {
-  const o = opts(), O = k => get('off.' + k, 0), full = get('hand', false);
-  const base = `[SERVO]\narms_present = ${o.arms ? 'True' : 'False'}\nperfectLeftHeightOffset = ${O('perfectLeftHeightOffset')}\nperfectRightHeightOffset = ${O('perfectRightHeightOffset')}\nperfectLeftLegOffset = ${O('perfectLeftLegOffset')}\nperfectRightLegOffset = ${O('perfectRightLegOffset')}`;
-  return o.arms ? base + `\nleftMainOffset = ${O('leftMainOffset')}\nleftForearmOffset = ${O('leftForearmOffset')}\nleftHandMin = 420\nleftHandMax = ${full ? 300 : 360}\nleftHandOffset = ${O('leftHandOffset')}\nrightMainOffset = ${O('rightMainOffset')}\nrightForearmOffset = ${O('rightForearmOffset')}\nrightHandMin = 300\nrightHandMax = ${full ? 420 : 360}\nrightHandOffset = ${O('rightHandOffset')}` : base;
+  const full = get('hand', false);
+  return opts().arms ? `arms_present = True\nleftHandMax = ${full ? 300 : 360}\nrightHandMax = ${full ? 420 : 360}` : 'arms_present = False';
 }
 
 function draw(top) {
@@ -160,7 +160,6 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id == 'q') { query = e.target.value; const w = query.toLowerCase().split(/\s+/).filter(Boolean); $('#fixes').innerHTML = fixRows(FIXES.filter(f => ok(f[5]) && w.every(x => f.slice(0, 4).join(' ').toLowerCase().includes(x)))); }
-  if (e.target.dataset.off) { const v = Math.max(-100, Math.min(100, Math.round(+e.target.value || 0))); set('off.' + e.target.dataset.off, v); $('#ini').textContent = ini(); }
 });
 let sure = 0;
 document.addEventListener('click', e => {
