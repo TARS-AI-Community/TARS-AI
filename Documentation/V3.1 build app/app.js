@@ -334,7 +334,7 @@ function scene3(play) {
   const p = plan(), old = css('--old'); mv = [];
   for (const n in P) { const m = P[n], k = p.nw.get(n), u = m.userData, M = m.material; m.visible = k ? true : p.show.has(n) && !(solo && !p.wire); if (!m.visible) continue;
     const ghost = p.ghost.has(n) || (xray && !k), hsl = {}; u.col.getHSL(hsl);
-    if (p.wire || !p.nw.size || p.keep.some(t => n.startsWith(t))) M.color.copy(u.col); else if (k) hsl.s < .3 && !/^inside|speaker|servo|pin|screw|bearing|foot|\.pad$|fan$/.test(n) ? M.color.set('#ee5a1c') : M.color.copy(u.col); else M.color.copy(old).lerp(u.col, hsl.s > .3 ? .35 : .1);
+    if (p.wire || !p.nw.size || p.keep.some(t => n.startsWith(t))) M.color.copy(u.col); else if (k) hsl.s < .3 && !/^inside|speaker|servo|pin|screw|nut_|bearing|foot|\.pad$|fan$/.test(n) ? M.color.set('#ee5a1c') : M.color.copy(u.col); else M.color.copy(old).lerp(u.col, hsl.s > .3 ? .35 : .1);
     if (u.lod) m.geometry = u.lod[+p.turn.includes(n)]; M.transparent = ghost; M.opacity = ghost ? (p.wire ? .13 : .22) : 1; M.depthWrite = !ghost; M.needsUpdate = true; m.renderOrder = ghost ? 1 : 0; m.position.set(u.x0, 0, 0); u.now = null; u.spun = null; m.quaternion.identity();
   }
   mv = (p.seq || []).map(g => ({ ...g, items: g.names.filter(([n]) => P[n].visible).map(([n, w]) => [P[n], w]) })).filter(g => g.items.length); let W = 0; for (const g of mv) { g.w = g.turn ? 1.8 : g.tilt ? 2.2 : g.items[0][1]?.length > 2 ? 1.5 : 1; g.from = W; W += g.w; } mv.all = W || 1;
