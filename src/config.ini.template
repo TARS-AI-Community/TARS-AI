@@ -239,7 +239,7 @@ enabled = False
 # Periodically shift to ventilation pose to improve airflow
 ventilate = False
 # Allow voice commands to trigger physical movement
-voicemovement = True
+voicemovement = False
 # Swap left/right turn directions if reversed
 swap_turn_directions = False
 # Invert Y-axis if up/down is reversed
