@@ -101,7 +101,7 @@ const PAGES = {
     return `<h2>Get the parts</h2><div class="big"><div>${dn} of ${tot}<span>items ready</span></div></div><p class="lead">For the build you chose in <a href="#setup">Setup</a>. Servo horns and self-tapping screws come with the servos. Screw counts are the V3 list plus the upgrades, so buy a few spare.</p><div class="cols">${body}</div>`;
   },
   wiring() {
-    const col = { red: '#c8322b', black: '#1b1d20', grey: '#7f878d', green: '#43a35c', yellow: '#e3b93a', white: '#f2f3ef', orange: '#d9822b' };
+    const col = { red: '#c8322b', black: '#1b1d20', grey: '#7f878d', green: '#43a35c', yellow: '#e3b93a', blue: '#1e90ff', white: '#f2f3ef', orange: '#d9822b' };
     return `<h2>Check the wiring</h2><p class="warn">Unplug the battery before you change any wire. Check polarity with a meter before you plug it back in.</p><div class="seg" role="group" aria-label="Wiring group">${Object.entries(GROUPS).filter(([, g]) => ok(g.when)).map(([k, g]) => `<button data-grp="${k}" aria-pressed="${k == grp}">${g.name}</button>`).join('')}</div>
       ${grp == 'sensor' ? '<p class="lead">The INA260 has two sets of connections. The two big Vin joints on the left carry the battery current. The row of eight pins on the right is for data, and only four of them are used, the four nearest the front. If your board is printed differently from this model, go by the names on it.</p><p class="lead">Bridge A0 with solder and leave A1 open. After you install the software, set <b>battery_enabled = True</b> in src/config.ini.</p>' : ''}${grp == 'servos' ? `<p class="lead">Each servo has its own port on the servo board. Port 0 is at the bottom${opts().arms ? ', and ports 10 to 15 stay empty' : '. Ports 4 to 9 are for arms, if you add them later'}. The brown wire goes to the GND pin, on the outer edge. Colours show the job, to help you follow a lead. Real leads all look the same, so label both ends.</p>` : ''}<p class="lead">Press Show to trace a wire in the model. Tick it once you have checked it. Wire paths and part heights are approximate, but the connections follow the V3 wiring diagrams.</p>
       <div class="rows">${WIRES.filter(w => ok(w[6]) && GROUPS[grp].has(w[0])).map(w => `<div class="wire ${pick == w[0] ? 'on' : ''}"><label class="tick" style="padding:0"><input type="checkbox" data-k="w.${w[0]}" ${get('w.' + w[0]) ? 'checked' : ''} aria-label="${esc(w[1] + ' to ' + w[2])} checked"></label><span class="sw" style="background:${col[w[3]] || w[3]}"></span><span>${esc(w[1])} to ${esc(w[2])}<small>${col[w[3]] ? cap(w[3]) + '. ' : ''}${esc(w[4])}</small></span><button class="alt" data-wire="${w[0]}" aria-pressed="${pick == w[0]}">${pick == w[0] ? 'Hide' : 'Show'}</button></div>`).join('')}</div>`;
@@ -304,12 +304,12 @@ function benchParts(L, n, benches, sd) {
 }
 function plan() {
   if (view == 'wiring') { const g = GROUPS[grp], w = WIRES.find(x => x[0] == pick), nw = new Map(); if (w) names(w[5]).forEach(n => nw.set(n, [0, 0, 0]));
-    const extra = /^inside\.(screen_|camera_|battery|straps|sound_|usb_sound|ribbon_|charge_lead)/;
+    const extra = /^inside\.(screen_|camera_|battery|straps|sound_|usb_sound|usb_plug|ribbon_|charge_lead)/;
     const show = new Set(Object.keys(P).filter(n => nw.has(n) || ((n == 'upper' || n == 'chassis') && !g.hide.test(n)) || (/^inside\./.test(n) && !g.hide.test(n) && !extra.test(n) && (opts().sensor || !/ina_/.test(n)) && (opts().arms || !/ch[4-9]$/.test(n)))));
     return { show, nw, cam: g.cam || [0, 6], all: true, look: g.look, ghost: new Set(w ? [...show].filter(n => !nw.has(n)) : []), tag: w ? w[1] + ' to ' + w[2] : '', wire: true, turn: [] }; }
   const L = steps(), s = cur(), n = L.indexOf(s), rob = s.bench == 'robot', sd = s.both ? side : '';
   let show = s.only ? new Set(names(s.only, sd)) : benchParts(L, n, [s.bench], rob ? '' : sd); const nw = new Map();
-  const put = (sd2, f) => { for (const a of s.add || []) if (ok(a[2])) for (const w of a[0].split(' ')) (w[0] == '*' ? [...benchParts(L, n, [w.slice(1)], sd2)] : names(w, sd2)).forEach(x => f(x, a, sd2)); };
+  const put = (sd2, f) => { for (const a of s.add || []) if (ok(a[2])) for (const w of a[0].split(' ')) (w[0] == '*' ? [...benchParts(L, n, [w.slice(1)], sd2)].filter(x => !nw.has(x) && !show.has(x)) : names(w, sd2)).forEach(x => f(x, a, sd2)); };
   // each entry in a step is one group: it moves as one piece, and the groups take turns
   const seq = [], pts = p => Array.isArray(p[0]) ? p : [p], flip = (p, q) => pts(p).map(o => q == 'right' ? [-o[0], o[1], o[2]] : o);
   for (const w of s.drop || []) names(w, '').forEach(x => show.delete(x));

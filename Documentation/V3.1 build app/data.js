@@ -37,17 +37,17 @@ const STEPS = [
     tasks: [['Seat the servo converter on the four posts, display at the bottom.', 0, 1], ['Seat the 5 V Pi converter below it, USB socket at the lower right.', 0, 2],
       ['Use three M3 x 5 mm screws: two in opposite corners of the servo converter, top left and bottom right, and one through the clamp that holds the Pi converter.', 0, 3]] },
   { id: 'power-wires', stage: 'power', bench: 'power', title: 'Wire the power and set 6.2 V',
-    add: [['inside.wire_red.battery inside.wire_red.sensor', [0, 0, 45]], ['inside.wire_red.feed', [0, 0, 45]], ['inside.wire_black.feed', [0, 0, 45]], ['inside.wire_red.servo_out inside.wire_black.servo_out', [0, 0, 45]], ['inside.wire_red.pi_out inside.wire_black.pi_out inside.usb_power', [0, 0, 45]]],
+    add: [['inside.lever_body inside.lever_orange inside.lever_blue inside.wire_red.battery inside.wire_red.sensor', [0, 0, 45]], ['inside.wire_red.feed', [0, 0, 45]], ['inside.wire_black.feed', [0, 0, 45]], ['inside.wire_red.servo_out inside.wire_black.servo_out', [0, 0, 45]], ['inside.wire_red.pi_out inside.wire_black.pi_out inside.usb_power', [0, 0, 45]]],
     cam: [0, 6], look: 'inside.buck_support inside.ina_board', tag: 'inside.conv_servo inside.conv_pi inside.power_switch inside.ina_board inside.charge_jack', link: ['wiring', 'Trace each wire'],
-    warn: 'A lithium battery can start a fire if it is shorted. Leave it unplugged until you have checked every joint with a meter.',
-    tasks: ['Battery positive goes to the lower switch terminal.', ['Upper switch terminal goes to Vin+ on the INA260, nearest the front. Vin− behind it goes to IN+ on both converters. Use the board’s screw terminal, or solder the wires straight on. Leave a clear gap between the two joints, because solder joining them stops the sensor measuring.', sensor],
-      ['Upper switch terminal goes straight to IN+ on both converters.', o => !o.sensor], 'Battery negative goes straight to IN− on both converters.',
+    warn: 'A lithium battery can start a fire if it is shorted. Its red and black wires are always live, so never let the bare ends touch. Leave it disconnected until you have checked every joint with a meter.',
+    tasks: ['Run a red wire from the lower switch terminal to one end of the lever connector. Lift the lever, push the bare end all the way in, and press the lever down.', ['Upper switch terminal goes to Vin+ on the INA260, nearest the front. Vin− behind it goes to IN+ on both converters. Use the board’s screw terminal, or solder the wires straight on. Leave a clear gap between the two joints, because solder joining them stops the sensor measuring.', sensor],
+      ['Upper switch terminal goes straight to IN+ on both converters.', o => !o.sensor], 'Run a black wire from the other lever at that same end straight to IN− on both converters. Leave the battery’s end of the connector empty.',
       ['Servo converter output: fit a 35 cm pair, red to OUT+ and black to OUT−. The far ends go to the servo board later.', 0, 'out'],
       ['Pi converter output: run a 10 cm pair to the USB-C plug, red to V+ and black to GND.', 0, 'usbc'],
       ['Tape over every loose end so that nothing can touch when the power is on.', 0, 'tape'],
-      ['Check polarity and look for shorts with a multimeter, then plug in the battery and switch on.', 0, 4],
+      ['Check polarity and look for shorts with a multimeter. Then, with the switch off, connect the battery to the empty end, one wire at a time: red opposite red, black opposite black. Tug each wire, then switch on.', 0, 4],
       ['Turn the small screw on the servo converter until its display reads 6.2 V. It may take several turns before the number moves.', 0, 5],
-      ['Check for 5 V at the USB-C plug, the right way round, then switch off and unplug the battery.', 0, 6]],
+      ['Check for 5 V at the USB-C plug, the right way round, then switch off and take both battery wires out. Tape each bare end on its own.', 0, 6]],
     note: 'Keep wires short inside the tray, and the battery leads to 15 cm at most. Don’t connect the servo board, any servo or the Pi yet.' },
   { id: 'pi', stage: 'power', bench: 'power', title: 'Fit the Raspberry Pi',
     add: [['inside.pi_board inside.pi_ports inside.pi_pins inside.pi_cooler', [0, 0, 110], 0, [0, 0, 60]], ['inside.pi_bracket', [-60, 0, 60], 0, [0, 0, 60]], ['power.screw_pi_1 power.screw_pi_2', [0, 0, 100], 0, [0, 0, 60]], ['inside.pi_support inside.pi_board inside.pi_ports inside.pi_pins inside.pi_cooler inside.pi_bracket power.screw_pi_1 power.screw_pi_2', [0, 0, 60]], ['power.screw_deck_1 power.screw_deck_2', [0, 0, 45]]], turn: 'power.screw_pi_1 power.screw_pi_2 power.screw_deck_1 power.screw_deck_2', cam: [12, 18],
@@ -62,10 +62,10 @@ const STEPS = [
 
   // ---------- lids
   { id: 'sound', stage: 'lids', bench: 'lowlid', title: 'Fit the sound card and battery',
-    add: [['lid', [0, 0, 0]], ['inside.sound_card', [0, 0, -55]], ['inside.sound_brace', [0, 0, -85]], ['lid.screw_sound_1 lid.screw_sound_2', [0, 0, -40]], ['inside.battery', [0, 0, -60]], ['inside.straps', [0, 0, -90]]], turn: 'lid.screw_sound_1 lid.screw_sound_2', cam: [160, 15],
+    add: [['lid', [0, 0, 0]], ['inside.sound_card inside.usb_sound inside.usb_plug', [0, 0, -55]], ['inside.sound_brace', [0, 0, -85]], ['lid.screw_sound_1 lid.screw_sound_2', [0, 0, -40]], ['inside.battery inside.battery_red inside.battery_black inside.charge_lead', [0, 0, -60]], ['inside.straps', [0, 0, -90]]], turn: 'lid.screw_sound_1 lid.screw_sound_2', cam: [160, 15],
     hw: [['M3 x 5 mm', 2], ['Velcro strap', 2]],
     tasks: ['Pry the plastic case off the USB sound card. It is only pressed on.', 'Fix the card to the lower lid with the brace and two M3 x 5 mm screws.', 'Strap the battery to the lid with two velcro straps. Trim them if they are too long.'],
-    note: 'You are looking at the inside of the lid. Keep the battery unplugged.' },
+    note: 'You are looking at the inside of the lid. Fix both parts to it before you connect any of their wires. Keep the battery disconnected, with its red and black ends taped separately. The blue lead is the sound card’s USB cable, coloured so you can follow it. Yours may be black.' },
   { id: 'screen', stage: 'lids', bench: 'uplid', title: 'Fit the camera and screen',
     add: [['upper_lid', [0, 0, 0]], ['inside.camera_board inside.camera_lens', [0, 0, -45]], ['lid.screw_cam_1 lid.screw_cam_2', [0, 0, -35]], ['inside.screen_support', [0, 0, -105], 0, [0, 0, -65]], ['lid.screw_kit_1 lid.screw_kit_2 lid.screw_kit_3 lid.screw_kit_4', [0, 0, -110], 0, [0, 0, -65]], ['inside.screen_panel inside.screen_support lid.screw_kit_1 lid.screw_kit_2 lid.screw_kit_3 lid.screw_kit_4', [0, 0, -65]], ['lid.screw_frame_1 lid.screw_frame_2 lid.screw_frame_3 lid.screw_frame_4', [0, 0, -40]]], turn: 'lid.screw_cam_1 lid.screw_cam_2 lid.screw_kit_1 lid.screw_kit_2 lid.screw_kit_3 lid.screw_kit_4 lid.screw_frame_1 lid.screw_frame_2 lid.screw_frame_3 lid.screw_frame_4', cam: [165, 12],
     hw: [['M3 x 5 mm', 6], ['Screws from the screen kit', 4]],
@@ -161,17 +161,22 @@ const STEPS = [
     turn: 'clip_@.screw_1 clip_@.screw_2 lift_@.screw_link', swing: [{ who: 'pusher_@ bush_@_arm', at: [191.9, -62.35], from: -48, to: 0, pos: 1 }], cam: [22, 18],
     hw: [['M3 x 20 mm', 1], ['M3 x 18 mm', 2]],
     tasks: [['Swing the pusher up, set the torso servo and its lift arm in place, then let the pusher down.', 0, 'swing'], ['Screw the lift arm to the pusher with one M3 x 20 mm screw. Leave it loose enough to turn.', 0, 1], ['Clamp the torso servo with its clip and two M3 x 18 mm screws.', 0, 2], ['Tie the wires together so they can’t reach the moving arms.', 0, 3], ['Move the leg shaft up and down by hand. Nothing should catch.', 0, 4]] },
-  { id: 'close-torso', stage: 'torso', bench: 'robot', join: ['lowlid', 'uplid'], title: 'Connect the lids and close the torso',
-    add: [['inside.charge_lead inside.usb_sound', [0, 0, 45]], ['*uplid inside.ribbon_screen inside.ribbon_camera', [0, 0, 60]], ['*lowlid', [0, 0, 115]], ['close.screw_1 close.screw_2 close.screw_3 close.screw_4', [0, 0, 42]]], turn: 'close.screw_1 close.screw_2 close.screw_3 close.screw_4', cam: [35, 15],
-    hw: [['M3 x 12 mm', 4]], tasks: ['Screen ribbon goes to CAM/DSI 0 and the camera ribbon to CAM/DSI 1. The sockets break easily, so lift the latches gently.', 'Plug in the sound card. Fold its lead and tie it clear of the lift arms.', 'Connect the battery and its charging lead.',
-      'Switch on. Check the Pi, screen, camera and fan before you close it.', 'Fix the upper and lower lids with four M3 x 12 mm screws. Pinch no wires.'] },
+  { id: 'plug-in', stage: 'torso', bench: 'robot', title: 'Plug in the sound card and battery',
+    add: [['*lowlid', [0, 0, 80]]], ghost: 'lid', cam: [30, 46], tag: 'inside.lever_body inside.lever_orange inside.lever_blue inside.wire_red.battery inside.wire_black.feed',
+    warn: 'The battery’s red and black wires are always live. Never let the bare ends touch each other or anything metal.',
+    tasks: ['Check that the sound card is screwed to the lower lid and the battery is strapped to it. If not, do that first. It is the “Fit the sound card and battery” step.', 'Lay that lid beside the torso with its inside facing up, close enough for its wires to reach.', 'Plug the sound card’s USB lead into the Pi. Any of its USB ports will do. Fold the spare lead and tie it clear of the lift arms.', 'Check that the power switch is off and lift the two levers at the battery’s end of the connector.',
+      'Push in the battery’s red wire opposite the tray’s red wire, and press its lever down. Then do the same with black opposite black.', 'Tug each wire to check it, and make sure no bare metal shows.', 'Connect the charging lead to its socket.'],
+    note: 'Connect everything with the lid lying beside the torso. The picture shows it see-through and moving into place, so you can see where each lead goes.' },
+  { id: 'close-torso', stage: 'torso', bench: 'robot', join: ['lowlid', 'uplid'], title: 'Fit the ribbons and close the torso',
+    add: [['*uplid inside.ribbon_screen inside.ribbon_camera', [0, 0, 60]], ['*lowlid', [0, 0, 115]], ['close.screw_1 close.screw_2 close.screw_3 close.screw_4', [0, 0, 42]]], turn: 'close.screw_1 close.screw_2 close.screw_3 close.screw_4', cam: [35, 15],
+    hw: [['M3 x 12 mm', 4]], tasks: ['Screen ribbon goes to CAM/DSI 0 and the camera ribbon to CAM/DSI 1. The sockets break easily, so lift the latches gently.', ['Switch on. Check the Pi, screen, camera and fan before you close it.', 0, 3], ['Fix the upper and lower lids with four M3 x 12 mm screws. Pinch no wires.', 0, 4]] },
   { id: 'base', stage: 'torso', bench: 'robot', title: 'Fit the base and foot pad',
     add: [['v3.base', [0, -35, 0]], ['v3.pad', [0, -65, 0]], ['base.screw_1 base.screw_2 base.screw_3 base.screw_4', [0, -45, 0]]], turn: 'base.screw_1 base.screw_2 base.screw_3 base.screw_4', cam: [30, -15], hw: [['M3 x 16 mm', 4]], tasks: ['Bolt the base and TPU foot pad to the lower chassis with four M3 x 16 mm screws.'] },
   { id: 'hulls', stage: 'torso', bench: 'robot', both: 1, title: 'Hang the hulls',
     add: [['v3%.spacer', [0, 0, 60]], ['v3%.hull', [0, 0, 70]], ['hull_@.screw_hub_1 hull_@.screw_hub_2', [0, 0, -55]], ['v3%.hull_clip', [0, 0, -50]], ['hull_@.screw_clip_1 hull_@.screw_clip_2 hull_@.screw_clip_3', [0, 0, -45]]], turn: 'hull_@.screw_hub_1 hull_@.screw_hub_2 hull_@.screw_clip_1 hull_@.screw_clip_2 hull_@.screw_clip_3', cam: [205, 15], hw: [['M3 x 20 mm', 5]],
     tasks: ['Slip the leg spacer tool between the torso and the hull.', 'Fix the hub to the hull with two M3 x 20 mm screws.', 'Clamp the swing servo with its clip and three M3 x 20 mm screws.', 'Take the spacer out.'] },
   { id: 'hull-lids', stage: 'torso', bench: 'robot', both: 1, title: 'Close the hulls', drop: ['v3%.spacer'],
-    add: [['v3%.hull_lid', [0, 0, -50]], ['hull_@.screw_lid_1 hull_@.screw_lid_2 hull_@.screw_lid_3 hull_@.screw_lid_4', [0, 0, -40]]], turn: 'hull_@.screw_lid_1 hull_@.screw_lid_2 hull_@.screw_lid_3 hull_@.screw_lid_4', cam: [205, 12], hw: [['M3 x 12 mm', 4]], tasks: ['Bring the leg’s wires through the notch in the hub and down through the hull. The lid closes the back of that notch.', 'Leave some slack. Move the hull slowly by hand, up, down and swung each way, and check that no wire is pinched.', 'Fix the hull lid with four M3 x 12 mm screws, then check again.'] },
+    add: [['v3%.hull_lid', [0, 0, -50]], ['hull_@.screw_lid_1 hull_@.screw_lid_2 hull_@.screw_lid_3 hull_@.screw_lid_4', [0, 0, -40]]], turn: 'hull_@.screw_lid_1 hull_@.screw_lid_2 hull_@.screw_lid_3 hull_@.screw_lid_4', cam: [205, 12], hw: [['M3 x 12 mm', 4]], note: 'Use the hubs with the wide notch, about a third of the way round. V3’s narrow notch squeezes the wires at the ends of the leg’s travel.', tasks: ['Bring the leg’s wires through the notch in the hub and down through the hull. The lid closes the back of that notch.', 'Leave some slack. Move the hull slowly by hand: fully down and swung forward, then fully up and swung back. Those are the two tightest places. Every wire should still slide freely.', 'Fix the hull lid with four M3 x 12 mm screws, then check again.'] },
 
   // ---------- legs
   { id: 'leg-case', stage: 'leg', bench: 'leg', both: 1, when: arms, title: 'Assemble the lower leg',
@@ -234,7 +239,7 @@ const STEPS = [
     add: [['reach_@.leg_gear', [0, -32, 0], 0, 0, { view: [38, -16, 34] }], ['reach_@.link_out reach_@.link_in', [0, -40, 0], 0, 0, { view: [38, -16, 34] }], ['reach_@.leg_pin', [70, 0, 0], 0, 0, { view: [48, 14, 46] }], ['*arm', [0, -100, 0]], ['reach_@.arm_pin', [70, 0, 0]]], cam: [50, 25], hw: [['Steel pin 50 mm', 1], ['Steel pin 36 mm', 1]],
     warn: 'Use the keyed leg case, the keyed hinge gear and the upper lid with the pin stop together. None of them locks with its older version.',
     tasks: [['Slide the hinge gear straight up into the leg’s round hollow, tab first. The tab goes into the narrow slot above the hollow and stops the gear turning. No glue.', 0, 'key'], ['Hold a hinge link on each side of the gear, the wide one on the open side and the narrow one on the closed side.', 0, 'links'], ['Push the 50 mm pin in from the open side, through the wide link, the gear and the narrow link, until it stops. Its end should sit about 2.5 mm below the edge of the leg. No glue.', 0, 'pin'], ['Check that the gear can’t turn and that both links swing freely.', 0, 'free'], ['Pass the free end of the shoulder rod through the leg’s slot.', 0, 3],
-      ['Fold the arm flat into the leg so the teeth mesh and its face is level.', 0, 4], ['Push the 36 mm pin through the arm and both links.', 0, 5], ['Lift the arm by hand. It should roll up smoothly.', 0, 'lift']],
+      ['Fold the arm flat into the leg so the teeth mesh and its face is level.', 0, 4], ['Push the 36 mm pin through the arm and both links.', 0, 5], ['Leave at least 40 mm of spare wire between the leg and the arm. The wires have about 35 mm further to go when the arm is right up.', 0, 'slack'], ['Lift the arm by hand, all the way up. It should roll smoothly, and no wire should pull tight.', 0, 'lift']],
     note: 'Both pins come out again. Until the upper lid goes on, nothing holds the 50 mm pin in, so keep the open side facing up.' },
   { id: 'arm-horn', stage: 'arm', bench: 'leg', both: 1, when: arms, title: 'Cut and fit the shoulder servo horn', ghost: 'v3%.leg', tag: 'reach_@.servo',
     add: [['reach_@.horn', [45, 0, 0]]], swing: [{ who: 'reach_@.rod reach_@.rod_bush_servo reach_@.rod_bush_arm reach_@.screw_arm', at: [96.668, -51.935], from: 0, to: -18, pos: 0 }], cam: [65, 15], hw: [['Two-arm MG996R servo horn', 1]],
@@ -305,14 +310,14 @@ const DEVICES = {
   'inside.conv_pi': ['Pi converter', '12 V in, 5 V out'],
   'inside.power_switch': ['Power switch', ''], 'inside.charge_jack': ['Charging socket', ''], 'inside.ina_board': ['Battery sensor', 'INA260'],
   'inside.pi_board': ['Raspberry Pi 5', ''], 'inside.usb_power': ['USB-C plug', '5 V for the Pi'], 'inside.pca_board': ['Servo board', 'PCA9685'],
-  'inside.battery': ['Battery', '12 V, 3000 mAh'], 'inside.sound_card': ['USB sound card', ''], 'inside.screen_panel': ['Screen', '5 inch, DSI'], 'inside.camera_board': ['Camera', 'OV5647'],
+  'inside.battery': ['Battery', '12 V, 3000 mAh'], 'inside.battery_red': ['Battery +', 'Red'], 'inside.battery_black': ['Battery −', 'Black'], 'inside.lever_body': ['Lever connector', 'Red to red, black to black'], 'inside.charge_lead': ['Charging lead', ''], 'inside.usb_plug': ['USB plug', 'From the sound card'], 'inside.sound_card': ['USB sound card', ''], 'inside.screen_panel': ['Screen', '5 inch, DSI'], 'inside.camera_board': ['Camera', 'OV5647'],
   'inside.servo_left': ['Servo 0', 'Left leg height'], 'inside.servo_right': ['Servo 1', 'Right leg height'], 'fan': ['Fan', '5 V, blows outward'],
 };
 // connection points: part it belongs to, [x, y, z], text, which side the text sits on (0 = a name with a line)
 const POINTS = [
   ['inside.conv_servo_terms', [14.8, 61.7, -71], 'IN+', 1], ['inside.conv_servo_terms', [14.8, 56.3, -71], 'IN−', 1], ['inside.conv_servo_terms', [63.5, 61.5, -71], 'OUT+', -1], ['inside.conv_servo_terms', [63.5, 56.5, -71], 'OUT−', -1],
   ['inside.conv_pi_terms', [15.4, 29.6, -71], 'IN+', 1], ['inside.conv_pi_terms', [15.4, 23.8, -71], 'IN−', 1], ['inside.conv_pi_terms', [65, 29.6, -71], '5 V +', -1], ['inside.conv_pi_terms', [65, 23.8, -71], '5 V −', -1],
-  ['inside.wire_black.feed', [100, 75, -40], 'From the battery', 0], ['inside.wire_red.servo_out', [55, 107, -55], 'To servo board', -1],
+   ['inside.wire_red.servo_out', [55, 107, -55], 'To servo board', -1],
 ];
 // battery sensor connections, in the order printed on the board: name, detail, colour, [x, y, z], label on the right, where it shows
 const SENSOR = [
@@ -358,7 +363,7 @@ const SHOP = [
   ['Filament', [['PETG', q('1.5 kg', '1.3 kg'), 'The plates use about 1.3 kg with arms or 1.1 kg without. The rest is spare'], ['TPU', '200 g', 'Foot pads and grip pads']]],
   ['Computer and screen', [['Raspberry Pi 5', 1, '4 GB or more, 8 GB recommended'], ['Raspberry Pi 5 active cooler', 1], ['microSD card', 1], ['5 inch DSI screen', 1, o => ({ h: 'Hosyond, 800 x 480', u: 'UeeKKoo, 1024 x 600', w: 'Waveshare, 800 x 480' }[o.screen])],
     ['DSI ribbon, 200 mm', 1, 'Optional. Saves folding the one in the box'], ['OV5647 camera, 5 MP', 1], ['USB sound card with speakers', 1, 'Check that two speakers are included']]],
-  ['Power', [['12 V lithium battery, 3000 mAh, with charger', 1], ['XL4015E converter with display', 1, 'For the servos, set to 6.2 V'], ['12 V to 5 V USB converter, 6 A', 1, 'For the Pi'], ['Micro rocker switch', 1], ['Spade connectors', 2, 'For the switch'],
+  ['Power', [['12 V lithium battery, 3000 mAh, with charger', 1], ['XL4015E converter with display', 1, 'For the servos, set to 6.2 V'], ['12 V to 5 V USB converter, 6 A', 1, 'For the Pi'], ['Micro rocker switch', 1], ['Lever connector, 2 in and 2 out', 1, 'Joins the battery to the tray. Some battery packs come with one'], ['Spade connectors', 2, 'For the switch'],
     ['USB-C male breakout board', 1, 'Needs soldering. A USB cable also works but takes more room'], ['20 AWG twin wire', '2 m'], ['Dupont leads, female to female, 40 cm', 8], ['INA260 battery sensor', 1, 'Adafruit board. Check that the 8-pin header is in the bag. The 2-way screw terminal is optional', sensor], ['Wire for the sensor branches, 22 or 24 AWG', '4 short pieces', 'Red, black, green and yellow, spliced into the Dupont leads', sensor], ['Solder', '1 small reel', 'USB-C breakout and INA260'], ['Heat shrink tubing', '1 set'], ['5 V fan, 40 x 40 x 10 mm', 1]]],
   ['Servos', [['PCA9685 servo board, 16 channel', 1], ['MG996R servo, 180°', q(6, 4)], ['MG90S servo', 4, '', arms], ['Servo extension leads, 12 inch', 6, '', arms],
     ['Two-arm MG996R servo horns', q(6, 4), o => (o.arms ? 'From the servo bags. Cut one side off four of them' : 'From the servo bags. Cut one side off two of them')], ['One-arm MG90S servo horns', 2, 'From the servo bags, for the elbows', arms]]],
@@ -369,16 +374,18 @@ const SHOP = [
 
 // ---------- wiring: id, from, to, colour, detail, parts, condition
 const WIRES = [
-  ['bat-sw', 'Battery +', 'Switch, lower terminal', 'red', '20 AWG, 15 cm at most', 'inside.wire_red.battery'],
+  ['bat-pos', 'Battery +', 'Lever connector', 'red', 'The battery’s own red wire', 'inside.battery_red inside.lever_body inside.lever_orange inside.lever_blue inside.battery'],
+  ['bat-gnd', 'Battery −', 'Lever connector', 'black', 'The battery’s own black wire', 'inside.battery_black inside.lever_body inside.lever_orange inside.lever_blue inside.battery'],
+  ['bat-sw', 'Lever connector, opposite battery +', 'Switch, lower terminal', 'red', '20 AWG, 15 cm at most', 'inside.wire_red.battery inside.lever_body inside.lever_orange inside.lever_blue'],
   ['sw-ina', 'Switch, upper terminal', 'INA260 Vin+', 'red', '20 AWG', 'inside.wire_red.sensor', sensor],
   ['ina-conv', 'INA260 Vin−', 'IN+ on both converters', 'red', '20 AWG', 'inside.wire_red.feed', sensor],
   ['sw-conv', 'Switch, upper terminal', 'IN+ on both converters', 'red', '20 AWG', 'inside.wire_red.sensor inside.wire_red.feed', o => !o.sensor],
-  ['bat-neg', 'Battery −', 'IN− on both converters', 'black', '20 AWG', 'inside.wire_black.feed'],
+  ['bat-neg', 'Lever connector, opposite battery −', 'IN− on both converters', 'black', '20 AWG', 'inside.wire_black.feed inside.lever_body inside.lever_orange inside.lever_blue'],
   ['servo-pos', 'Servo converter OUT+', 'Servo board V+', 'red', '20 AWG, 35 cm. 6.2 V', 'inside.wire_red.servo_out'],
   ['servo-neg', 'Servo converter OUT−', 'Servo board GND', 'black', '20 AWG, 35 cm', 'inside.wire_black.servo_out'],
   ['pi-pos', 'Pi converter +', 'USB-C plug V+', 'red', '20 AWG, 10 cm. 5 V', 'inside.wire_red.pi_out inside.usb_power'],
   ['pi-neg', 'Pi converter −', 'USB-C plug GND', 'black', '20 AWG, 10 cm', 'inside.wire_black.pi_out inside.usb_power'],
-  ['charge', 'Charging socket', 'Battery’s own charging lead', 'grey', 'Not in the V3 diagram. My reading of it', 'inside.charge_lead inside.charge_jack'],
+  ['charge', 'Charging socket', 'Battery’s own charging lead', 'grey', 'Not in the V3 diagram. My reading of it', 'inside.charge_lead inside.charge_jack inside.battery'],
   ['i2c-v', 'Pi pin 1, 3.3 V', 'Servo board VCC', 'red', '22 to 24 AWG, 30 cm', 'inside.wire_i2c_a'],
   ['i2c-sda', 'Pi pin 3, SDA', 'Servo board SDA', 'green', '22 to 24 AWG, 30 cm', 'inside.wire_i2c_b'],
   ['i2c-scl', 'Pi pin 5, SCL', 'Servo board SCL', 'yellow', '22 to 24 AWG, 30 cm', 'inside.wire_i2c_c'],
@@ -389,7 +396,7 @@ const WIRES = [
   ['sn-gnd', 'Black data wire, ground', 'INA260 GND', 'black', 'Splice, 22 to 24 AWG', 'inside.ina_wire_d', sensor],
   ['screen', 'Screen', 'Pi CAM/DSI 0', 'white', 'Ribbon', 'inside.ribbon_screen inside.screen_panel'],
   ['camera', 'Camera', 'Pi CAM/DSI 1', 'white', 'Ribbon', 'inside.ribbon_camera inside.camera_board'],
-  ['sound', 'Sound card', 'Pi USB', 'grey', 'Fold the slack and tie it', 'inside.usb_sound inside.sound_card'],
+  ['sound', 'Sound card', 'Pi USB, any port', 'blue', 'USB cable. Fold the slack and tie it', 'inside.usb_sound inside.usb_plug inside.sound_card'],
 ];
 
 // ---------- servos: channel, name, type, preset, offset key, parts, condition
@@ -407,10 +414,10 @@ const PORTS = SERVOS.map(([n, name, type, , , when]) => ({ n, name, type, when, 
 WIRES.push(...PORTS.map(p => ['ch' + p.n, 'Port ' + p.n, p.name.toLowerCase() + ' servo', p.hue, p.type, p.part, p.when]));
 // the wiring page shows one group at a time: name, hash, which wires, parts to hide, devices to name, what to frame
 const GROUPS = {
-  power: { name: 'Power', hash: 'wiring', has: id => !/^(ch\d|i2c|sn|screen|camera|sound)/.test(id), hide: /^inside\.(pi_(board|ports|pins|cooler|support|bracket)|wire_i2c|ina_wire|servo_)/, names: ['conv_servo', 'conv_pi', 'power_switch', 'charge_jack', 'ina_board', 'usb_power'], look: 'inside.buck_support inside.ina_board' },
+  power: { name: 'Power', hash: 'wiring', has: id => !/^(ch\d|i2c|sn|screen|camera|sound)/.test(id), hide: /^inside\.(pi_(board|ports|pins|cooler|support|bracket)|wire_i2c|ina_wire|servo_)/, names: ['conv_servo', 'conv_pi', 'power_switch', 'charge_jack', 'ina_board', 'usb_power', 'lever_body'], look: 'inside.buck_support inside.ina_board' },
   sensor: { name: 'Sensor', hash: 'wiring-sensor', when: sensor, has: id => /^(sw-ina|ina-conv|sn)/.test(id), hide: /^(upper|chassis|inside\.(?!ina_|buck_support|wire_red\.(sensor|feed)|wire_i2c))/, names: [], look: 'inside.ina_board', cam: [32, 48] },
   servos: { name: 'Servos', hash: 'wiring-servos', has: id => /^ch\d/.test(id), hide: /^inside\.(wire_|ina_wire)/, names: ['pca_board'], look: 'inside.pca_board inside.servo_leads.ch0 inside.servo_leads.ch2 inside.servo_leads.ch3' },
-  data: { name: 'Data', hash: 'wiring-data', has: id => /^(i2c|screen|camera|sound)/.test(id), hide: /^inside\.(wire_red|wire_black|servo_leads)/, names: ['pi_board', 'pca_board', 'ina_board'], look: 'inside.pi_board inside.pca_board' },
+  data: { name: 'Data', hash: 'wiring-data', has: id => /^(i2c|screen|camera|sound)/.test(id), hide: /^inside\.(wire_red|wire_black|servo_leads|lever_)/, names: ['pi_board', 'pca_board', 'ina_board'], look: 'inside.pi_board inside.pca_board' },
 };
 
 // ---------- fixes: where, problem, cause, fix, step, condition
@@ -429,6 +436,7 @@ const FIXES = [
   ['Arms', 'Arm rattles at the shoulder', 'Rod screws backed off too far', 'Tighten until the rattle goes but the rod still swings', 'arm-crank', arms],
   ['Arms', 'Forearm doesn’t follow its servo', 'The lid groove isn’t over the horn', 'Refit the forearm lid', 'arm-lids', arms],
   ['Arms', 'Shoulder servo buzzes when folded', 'The crank is one position out', 'Refit it at the preset, then adjust the offset', 'arm-crank', arms],
+  ['Legs', 'A servo or speaker cuts out as a leg moves', 'A wire is squeezed at the hub, or pulled tight', 'Switch off and look for damaged wires. Fit the hubs with the wide notch and leave more slack', 'hull-lids'],
   ['Legs', 'Leg slide is tight', 'Tape too thick, or support left in the slot', 'Clean the slot first. If it still binds, use thinner tape', 'leg-slide'],
   ['Legs', 'Leg wobbles at the foot', 'No tape on the stem, or an old V3 channel or shaft', 'Use the new channel and shaft together, with tape on both sides', 'leg-slide'],
   ['Legs', 'TARS doesn’t walk straight', 'One leg sits higher than the other', 'Set the leg height offsets in the servo tester until both feet are level with the bottom of the middle section', 'power-test'],
