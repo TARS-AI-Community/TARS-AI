@@ -43,7 +43,7 @@ The main arm cases and shoulder cranks no longer use heat-set inserts. Each now 
 
 The first prints of these parts came out too tight for a 2 mm rod, so their pin holes are now 2.5 mm across in place of 2.2 mm. This covers both cranks and the two level links in each hand. The jaws, forearms and arm hinges keep their closer holes, so clear them with a 2 mm bit turned by hand if a pin won't go in.
 
-Already printed the hands? "Replacement parts" has a small plate for a 256 mm bed with just the new cranks and links, plus a gauge with holes from 2.1 to 2.6 mm to check your printer against your rod. Or clear the old holes with a 2.1 mm bit turned by hand. The wider holes haven't been test printed yet.
+Already printed the hands? "Replacement parts" has a small plate for a 256 mm bed with just the new cranks and links, plus a gauge with holes from 2.1 to 2.6 mm to check your printer against your rod. Or clear the old holes with a 2.1 mm bit turned by hand. The 2.5 mm holes have been test printed in PETG and fit a 2 mm rod.
 
 ## What has been tested
 
