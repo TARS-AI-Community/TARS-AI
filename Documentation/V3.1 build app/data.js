@@ -354,6 +354,16 @@ const PRINTS = [
     ['following crank', 'hand_crank_following', 1, PET, '5 walls, 100%'], ['level link', 'hand_level_link', 2, PET, '5 walls, 100%'], ['hand rod', 'hand_rod', 1, PET, '5 walls, 100%'], ['grip pad', 'hand_grip_pad_TPU', 2, 'TPU', '25% infill'],
   ].map(([n, f, q, m, x]) => [cap(s) + ' ' + n, 'up', f + '_' + s, q, m, x]))), arms],
 ];
+// ---------- letters cut into the printed parts: mark, part, where to look, print files. '#' stands for L or R
+const MARKS = [
+  ['BC', 'Lower chassis, fan cooled', 'Inside, on the floor', 'lower_chassis_fan'], ['BL', 'Lower lid, vented', 'Inside, near the edge', 'lower_lid_vented'], ['FC', 'Fan cover', 'Beside the grille', 'fan_cover'], ['FG', 'Fit gauge', 'Underneath', 'fit_gauge'],
+  ['SA', 'Servo arm', 'Flat side', 'servo_arm'], ['PU #', 'Pusher', 'Flat side', 'pusher'], ['CH #', 'Leg channel', 'Flat side, beside the slot', 'leg_channel'], ['#', 'Leg shaft', 'Flat end, away from the tongue', 'leg_shaft_twist'], ['TC #', 'Leg connector, twist lock', 'Flat side, near the rim', 'leg_connector_twist'], ['HB', 'Leg hub', 'On the arch', 'leg_hub'],
+  ['LC #', 'Leg case, keyed', 'Inside, on the floor', 'leg_case_keyed', arms], ['UL #', 'Leg upper lid, pin stop', 'Inside', 'leg_upper_lid_pin_stop', arms],
+  ['AM #', 'Main arm case', 'Inside, on the floor', 'arm_main', arms], ['AL #', 'Main arm lid', 'Inside', 'arm_main_lid', arms], ['#', 'Shoulder crank', 'On the raised block', 'arm_shoulder_crank', arms], ['#', 'Shoulder rod', 'On the bend at one end', 'arm_shoulder_rod', arms],
+  ['FA #', 'Forearm', 'Inside, on the floor', 'hand_forearm', arms], ['JP #', 'Plain jaw', 'Inside', 'hand_jaw_plain', arms], ['JM #', 'Magnet jaw', 'Inside', 'hand_jaw_magnet', arms], ['CD #', 'Driven crank', 'Side', 'hand_crank_driven', arms], ['CF', 'Following crank', 'Side', 'hand_crank_following', arms],
+  ['LK', 'Level link', 'Side', 'hand_level_link', arms], ['HR', 'Hand rod', 'Side', 'hand_rod', arms], ['GP', 'Grip pad', 'Flat back', 'hand_grip_pad_TPU', arms],
+];
+const markOf = f => { const b = f.replace(/_(left|right)$/, ''), m = MARKS.find(x => x[3] == b); return m ? m[0].replace('#', /_right$/.test(f) ? 'R' : 'L') : ''; };
 function cap(s) { return s[0].toUpperCase() + s.slice(1); }
 function leg(s) { return 'A. Required/' + (s == 'left' ? 'C. Left Leg/' : 'D. Right Leg/'); }
 

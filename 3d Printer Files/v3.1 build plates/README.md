@@ -51,6 +51,43 @@ On the first hubs, the notch that lets the servo and speaker wires through from 
 
 If you saved a plate with a leg hub on it before this date, download it again. Already printed the hubs? "Replacement parts" has a small plate for a 256 mm bed with just the two new ones. Print them in PETG with 5 walls and 60% infill. They have not been test printed yet, so move each leg by hand through its full travel, with the wires in place, before you close the hulls or switch on.
 
+## Letters on the parts, 29 December 2026
+
+Most upgrade parts now have a short code cut into them, 0.3 to 0.4 mm deep, so you can tell them apart. The codes are all on inside faces, so none show on the outer walls of the finished robot. L and R match "left" and "right" in the print file names. A code without L or R fits both sides, because those parts are identical.
+
+The hinge gears and hinge links have no code. They are the same on both sides too, and the inner link is 8.9 mm wide while the outer one is 7.5 mm. Parts taken unchanged from V3 aren't marked.
+
+Outer sizes and plate layouts haven't changed, so parts printed before this date still fit. The letters have not been test printed yet.
+
+![Where the letters are on each part](part%20marks.png)
+
+| Mark | Part | Where to look |
+|---|---|---|
+| BC | Lower chassis, fan cooled | Inside, on the floor |
+| BL | Lower lid, vented | Inside, near the edge |
+| FC | Fan cover | Beside the grille |
+| FG | Fit gauge | Underneath |
+| SA | Servo arm | Flat side |
+| PU L or PU R | Pusher | Flat side |
+| CH L or CH R | Leg channel | Flat side, beside the slot |
+| L or R | Leg shaft | Flat end, away from the tongue |
+| TC L or TC R | Leg connector, twist lock | Flat side, near the rim |
+| HB | Leg hub | On the arch |
+| LC L or LC R | Leg case, keyed | Inside, on the floor |
+| UL L or UL R | Leg upper lid, pin stop | Inside |
+| AM L or AM R | Main arm case | Inside, on the floor |
+| AL L or AL R | Main arm lid | Inside |
+| L or R | Shoulder crank | On the raised block |
+| L or R | Shoulder rod | On the bend at one end |
+| FA L or FA R | Forearm | Inside, on the floor |
+| JP L or JP R | Plain jaw | Inside |
+| JM L or JM R | Magnet jaw | Inside |
+| CD L or CD R | Driven crank | Side |
+| CF | Following crank | Side |
+| LK | Level link | Side |
+| HR | Hand rod | Side |
+| GP | Grip pad | Flat back |
+
 ## What has been tested
 
 Every plate passes the no-print area and spacing rules in the published ElegooSlicer 1.5.3 source, run as a separate check. Every main plate was also sliced in PrusaSlicer 2.7.2 with no failures and nothing off the bed. The "Other screens" plates share those layouts and were only put through the rules check. The revised plates have not been opened in ElegooSlicer, OrcaSlicer or Bambu Studio yet, and nobody has done a full build with the new parts. Dry fit each part, and have someone qualified check the build before you rely on it.

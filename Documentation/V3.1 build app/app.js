@@ -31,7 +31,7 @@ const tk = (s, i, side) => `t.${s.id}.${i}${side && '.' + side}`;
 const count = s => { let n = 0, d = 0; for (const x of sides(s)) for (const [i] of tasks(s)) { n++; if (get(tk(s, i, x))) d++; } return [d, n]; };
 const done = s => { const [d, n] = count(s); return d == n; };
 
-let eachOpen = false, grp = 'power', view = 'build', side = 'left', pick = null, showList = false, query = '';
+let eachOpen = false, marksOpen = false, grp = 'power', view = 'build', side = 'left', pick = null, showList = false, query = '';
 const cur = () => { const L = steps(); return L.find(s => s.id == get('step')) || L[0]; };
 
 // ---------- pages
@@ -80,7 +80,7 @@ const PAGES = {
     let tot = 0, dn = 0;
     const body = PRINTS.filter(g => ok(g[2])).map(([name, items]) => `<section><h3>${name}</h3><div class="rows">${items.map(([n, src, file, q, m, x]) => {
       const f = val(file), k = 'p.' + (src == 'up' ? f : n); tot++; if (get(k)) dn++;
-      const bits = [q > 1 ? 'Print ' + q : '', m == 'TPU' ? 'TPU' : '', x || ''].filter(Boolean).join(', ');
+      const bits = [q > 1 ? 'Print ' + q : '', m == 'TPU' ? 'TPU' : '', x || '', src == 'up' && markOf(f) ? 'marked ' + markOf(f) : ''].filter(Boolean).join(', ');
       return `<div class="item">${tick(k, esc(n) + (bits ? `<small>${esc(bits)}</small>` : ''))}${src == 'up' ? `<button class="get" data-stl="${f}">Save STL</button>` : `<a class="get" href="${V3 + f.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">On GitHub</a>`}</div>`; }).join('')}</div></section>`).join('');
     const b = bed(), L = plates(), g = t => L.reduce((a, p) => a + (p.mat == t ? p.g : 0), 0), left = L.filter(p => !p.done).length;
     return `<h2>Print the parts</h2><p class="lead">Pick the size of your print bed. Every part you need comes already arranged to fit it, so you can open a plate and slice it.</p>
@@ -91,6 +91,8 @@ const PAGES = {
       ${b == 180 ? '<p class="warn">The leg cases are 178.5 mm long, so they come within 1 mm of the edge of this bed. Turn off the skirt and brim for those plates, and check that your slicer accepts them.</p>' : ''}
       ${tick('o.skip', 'Leave out parts I’ve already ticked as printed')}
       <p id="say" role="status" class="note"></p><p><button class="alt" data-all="1">Save every plate</button></p><p class="note"><a id="ghplates" href="${plateRepo()}" target="_blank" rel="noopener">See the ${bed()} mm plates on GitHub</a>. They’re the same plates, ${opts().arms ? 'with arms' : 'without arms'}.${opts().screen == 'w' ? '' : ' For your screen, use the plate in “Other screens”.'}</p>
+      <details ${marksOpen ? 'open' : ''} id="marks"><summary>What the letters on the parts mean</summary><p class="lead">Most upgrade parts have a short code cut into them, 0.3 to 0.4 mm deep. The codes are all on inside faces, so none show on the outer walls of the finished robot. L and R match “left” and “right” in the print file names and the build steps. A code without L or R fits both sides, because those parts are identical. The hinge gears and hinge links have no code. They are the same on both sides too, and the two kinds of link differ in width: the inner one is 8.9 mm and the outer one is 7.5 mm. Parts taken unchanged from V3 aren’t marked, and nor are upgrade parts printed before 29 December 2026.</p>
+        <table class="marks"><thead><tr><th>Mark</th><th>Part</th><th>Where to look</th></tr></thead><tbody>${MARKS.filter(m => ok(m[4])).map(m => `<tr><td><b>${m[0].includes('#') ? m[0].replace('#', 'L') + '</b> or <b>' + m[0].replace('#', 'R') : m[0]}</b></td><td>${esc(m[1])}</td><td>${esc(m[2])}</td></tr>`).join('')}</tbody></table></details>
       <div class="plates">${L.map((p, i) => plateCard(p, i, b, L.length)).join('')}</div>
       <details ${eachOpen ? 'open' : ''} id="each"><summary>Print parts one at a time instead</summary><p class="lead">${dn} of ${tot} files printed. Use PETG with 3 walls, 5 top and bottom layers and 20% gyroid infill unless a part says otherwise. Print each file the way round it loads.</p>
       <p class="lead">Save STL gives you an upgrade part. On GitHub opens an unchanged V3 part. Don’t print the V3 version of anything listed as an upgrade.</p><div class="cols">${body}</div></details>`;
@@ -198,7 +200,7 @@ async function save(f, b) {
 
 // one plate as a 3MF, or every plate in a zip. The files are made here from the options on this page
 let making = false;
-document.addEventListener('toggle', e => { if (e.target.id == 'each') eachOpen = e.target.open; }, true);
+document.addEventListener('toggle', e => { if (e.target.id == 'each') eachOpen = e.target.open; if (e.target.id == 'marks') marksOpen = e.target.open; }, true);
 async function savePlate(i, b) {
   const say = t => { const s = $('#say'); if (s) s.textContent = t; }, old = b.textContent; if (making) return say('Still making the last file.');
   if (host && !dl) return say('This view can’t save files. Open the page in Claude while signed in.');
