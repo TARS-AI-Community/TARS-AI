@@ -168,8 +168,10 @@ Weights are estimates and include supports.
 Based on the mechanical puppet designs by Christopher Nolan, Nathan Crowley, and the production team who originally brought TARS to life. This is a fan-made project based on the character TARS from the film *Interstellar*.
 
 - **Original:** miniaturized CAD by Charlie Diaz, [published on Hackster.io in 2023](https://www.hackster.io/charlesdiaz/how-to-build-your-own-replica-of-tars-from-interstellar-224833) and listed there as GPL3+.
-- **[V1](https://github.com/TARS-AI-Community/TARS-AI/tree/V1/3d%20Printer%20Files/A.%20Required) and [V2](https://github.com/TARS-AI-Community/TARS-AI/tree/V2/3d%20Printer%20Files/A.%20Required):** the TARS-AI Community's earlier versions, crediting Charlie Diaz's CAD.
-- **[V3](https://github.com/TARS-AI-Community/TARS-AI/tree/V3/3d%20Printer%20Files/A.%20Required):** the version V3.1 is built on. Contains contributions by Charles-Olivier Dion (AtomikSpace).
+- **First updates:** Andrew ([Daft Ninja](https://github.com/DaftNinja)) updated Charlie Diaz's STEP files and shared the work in the Hackster.io thread.
+- **TARS-AI and [V1](https://github.com/TARS-AI-Community/TARS-AI/tree/V1/3d%20Printer%20Files/A.%20Required):** started by [pyrater](https://github.com/pyrater/TARS-AI) in December 2024 from those updated files, and later moved to the TARS-AI Community repository. Simplified legs by Manthis.
+- **[V2](https://github.com/TARS-AI-Community/TARS-AI/tree/V2/3d%20Printer%20Files/A.%20Required):** contributors alexander-wang03, atomikspace, Autosuffisant, BiosUp, DaftNinja, holmesha, latishab, mossed1, mspierg, pyrater, sirbitsalot, URL42, xanomanox.
+- **[V3](https://github.com/TARS-AI-Community/TARS-AI/tree/V3/3d%20Printer%20Files/A.%20Required):** the version V3.1 is built on. Contributors: everyone listed for V2, plus rob_67 and robottwo. Contains contributions by Charles-Olivier Dion (AtomikSpace).
 - **V3.1:** redesigned hands, arms, shoulders and leg mounts by [Daft Ninja](https://github.com/DaftNinja).
 
 The TARS-AI repository is published under CC BY-NC 4.0. See [ATTRIBUTION.md](../../ATTRIBUTION.md) and [DUAL-LICENSE.md](../../DUAL-LICENSE.md).
