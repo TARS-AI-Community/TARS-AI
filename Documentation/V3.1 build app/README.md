@@ -14,4 +14,13 @@ The Print page makes ready-arranged plates as 3MF files. `plate.js` builds them 
 
 Progress is kept in each builder's own browser.
 
-Contains contributions by Charles-Olivier Dion (AtomikSpace). Based on [TARS-AI V3](https://github.com/TARS-AI-Community/TARS-AI/wiki/V3) by AtomikSpace, licensed CC BY-NC 4.0. Credit the original. No commercial use.
+## Credits and licence
+
+Based on the mechanical puppet designs by Christopher Nolan, Nathan Crowley, and the production team who originally brought TARS to life. This is a fan-made project based on the character TARS from the film *Interstellar*.
+
+- **Original:** miniaturized CAD by Charlie Diaz, [published on Hackster.io in 2023](https://www.hackster.io/charlesdiaz/how-to-build-your-own-replica-of-tars-from-interstellar-224833) and listed there as GPL3+.
+- **[V1](https://github.com/TARS-AI-Community/TARS-AI/tree/V1/3d%20Printer%20Files/A.%20Required) and [V2](https://github.com/TARS-AI-Community/TARS-AI/tree/V2/3d%20Printer%20Files/A.%20Required):** the TARS-AI Community's earlier versions, crediting Charlie Diaz's CAD.
+- **[V3](https://github.com/TARS-AI-Community/TARS-AI/tree/V3/3d%20Printer%20Files/A.%20Required):** the version V3.1 is built on. Contains contributions by Charles-Olivier Dion (AtomikSpace).
+- **V3.1:** redesigned hands, arms, shoulders and leg mounts by [Daft Ninja](https://github.com/DaftNinja).
+
+The TARS-AI repository is published under CC BY-NC 4.0. See [ATTRIBUTION.md](../../ATTRIBUTION.md) and [DUAL-LICENSE.md](../../DUAL-LICENSE.md).
